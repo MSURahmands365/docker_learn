@@ -1,0 +1,44 @@
+# services: #docker compose expect 
+#  app: # custom key name 
+#    image: python:3.15.0a5-alpine3.23
+#    ports:
+#    - 8001:8000
+#    - 3001:8000
+#    command: python -m http.server 8000 #we are mapping 8000to 8001 the app will be run on 8001
+#    # why we need this is because we can run multiple container/ Docker file at once using compose file 
+#    # port mapping should be unique 
+#  app2:
+#   image: python:3.15.0a5-alpine3.23
+#   ports:
+#    - 8000:8000
+#    - 3000:8000
+#   command: python -m http.server 8000
+ 
+# How to Map Different Dockerfile for multiplepurpose in one docker file 
+# Like for Db we can have different Dockerfile and for other service we have something different  
+services: #docker compose expect 
+ app: # custom key name 
+   build:
+    #  dockerfile: ./dockerfiles/example
+    #{if we have multiple files we will put in folder and then build here }
+    context: . # where we gonna build this we selected local folder 
+    dockerfile: Dockerfile
+
+   ports:
+   - 8000:8000
+   - 3000:8000
+   command: python -m http.server 8000
+   # we can run different command for docker compose up{docker compose up -- build }
+   # will rebuilt the container image and then run it 
+   # to access shell of docker run this docker compose run app /bin/sh
+   # if you have deleted any app from the file run this docker compose up --remove-orphans
+   # this is how container work destroy and built many time not persist 
+   # you can add the volume to persist 
+   # container are meant to be destroyed 
+   # --remove-orphans only removes old containers that are no longer in 
+   # your YAML file; it does not force a rebuild of your image code.
+   #docker compose build --no-cache
+   # other wise this is enough docker compose build to again build the Docker file 
+
+
+
